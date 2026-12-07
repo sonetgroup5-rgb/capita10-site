@@ -445,3 +445,8 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--color-accent);outl
 .destaque-cashback .botao-cta{margin-top:16px}
 .sem-limite{max-width:none}.limite-16{max-width:16ch}.gap-20{gap:20px}
 .prosa p>img{max-width:420px;width:100%}
+.cartao{position:relative;transition:border-color .2s}
+.cartao:has(.cartao-link):hover{border-color:var(--color-accent-700)}
+.cartao-link{color:inherit !important}
+.cartao-link::after{content:"";position:absolute;inset:0;border-radius:8px}
+.cartao-mais{font-size:13px;font-weight:600;color:var(--color-accent);margin-top:auto}

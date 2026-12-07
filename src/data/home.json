@@ -22,19 +22,23 @@
     "itens": [
       {
         "titulo": "Apostas esportivas",
-        "texto": "Futebol nacional e internacional, MMA, tênis, basquete e Fórmula 1. Escolha entre resultado, gols, escanteios e dezenas de outros mercados na Capita 10 Bet."
+        "texto": "Futebol nacional e internacional, MMA, tênis, basquete e Fórmula 1. Escolha entre resultado, gols, escanteios e dezenas de outros mercados na Capita 10 Bet.",
+        "link": "/apostas-esportivas/"
       },
       {
         "titulo": "E-sports",
-        "texto": "Mapas, rounds e vencedores de séries em CS2, LoL, Dota 2 e Valorant, com transmissões para acompanhar enquanto aposta."
+        "texto": "Mapas, rounds e vencedores de séries em CS2, LoL, Dota 2 e Valorant, com transmissões para acompanhar enquanto aposta.",
+        "link": "/e-sports/"
       },
       {
         "titulo": "Cassino online",
-        "texto": "Slots temáticos, jackpots, crash games e raspadinhas. No cassino da Capita 10 Bet, slots e Aviator têm cashback de 25%."
+        "texto": "Slots temáticos, jackpots, crash games e raspadinhas. No cassino da Capita 10 Bet, slots e Aviator têm cashback de 25%.",
+        "link": "/cassino/"
       },
       {
         "titulo": "Cassino ao vivo",
-        "texto": "Roletas, bacará e game shows apresentados por crupiês em estúdio, com chat ao vivo e mesas para diferentes valores."
+        "texto": "Roletas, bacará e game shows apresentados por crupiês em estúdio, com chat ao vivo e mesas para diferentes valores.",
+        "link": "/cassino-ao-vivo/"
       }
     ]
   },

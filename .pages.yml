@@ -150,6 +150,7 @@ content:
             fields:
               - { name: titulo, label: Título, type: string }
               - { name: texto, label: Texto, type: text }
+              - { name: link, label: "Link do cartão (ex.: /cassino/)", type: string }
       - name: faq
         label: Perguntas frequentes
         type: object

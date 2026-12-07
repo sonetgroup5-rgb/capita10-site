@@ -53,8 +53,9 @@ const { ctas } = home;
         {modalidades.itens.map((m, i) => (
           <article class="cartao">
             <span class="num">{String(i + 1).padStart(2, '0')}</span>
-            <h3>{m.titulo}</h3>
+            <h3>{m.link && link(m.link) ? <a href={m.link} class="cartao-link">{m.titulo}</a> : m.titulo}</h3>
             <p>{m.texto}</p>
+            {m.link && link(m.link) && <span class="cartao-mais" aria-hidden="true">Saiba mais →</span>}
           </article>
         ))}
       </div>
