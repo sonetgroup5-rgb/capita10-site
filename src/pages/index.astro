@@ -1,0 +1,164 @@
+---
+import Base from '../layouts/Base.astro';
+import Faq from '../components/Faq.astro';
+import site from '../data/site.json';
+import home from '../data/home.json';
+import { temValor, dataBR, dataISO, caminhosExistentes } from '../lib/site';
+
+const { seo, hero, marca, modalidades, faq } = home;
+const e = site.empresa;
+const existe = await caminhosExistentes();
+const link = (p: string) => existe.has(p);
+const { ctas } = home;
+---
+<Base titulo={seo.titulo} descricao={seo.descricao} caminho="/" dataPublicacao={seo.dataPublicacao} dataAtualizacao={seo.dataAtualizacao} faq={faq}>
+  <main>
+    <section class="hero">
+      <div class="hero-conteudo">
+        <h1>{hero.titulo}</h1>
+        <p class="hero-sub">{hero.subtitulo}</p>
+        <a class="btn btn-primary hv-1 botao-cta botao-grande" href={ctas.hero.link}>{ctas.hero.texto}</a>
+      </div>
+    </section>
+
+    <div class="divisor" aria-hidden="true"><div></div></div>
+
+    <section id="marca" class="secao grade-2">
+      <div class="coluna gap-20">
+        <span class="rotulo">A plataforma</span>
+        <h2 class="titulo-xl">{marca.titulo}</h2>
+        {marca.paragrafos.map((p) => <p class="texto">{p}</p>)}
+      </div>
+      <div class="coluna">
+        <span class="rotulo rotulo-neutro">Como funciona</span>
+        <ol class="passos">
+          <li><span class="num">01</span><strong>Registre-se</strong><span></span><span class="passo-texto">Um formulário curto, feito para o celular.</span></li>
+          <li><span class="num">02</span><strong>Adicione saldo</strong><span></span><span class="passo-texto">Pix confirmado em segundos.</span></li>
+          <li><span class="num">03</span><strong>Monte sua jogada</strong><span></span><span class="passo-texto">Esportes, e-sports, cassino online ou ao vivo.</span></li>
+          <li><span class="num">04</span><strong>Receba de volta</strong><span></span><span class="passo-texto">Cashback de até 50% creditado na sua conta{link('/cashback/') && <> — <a href="/cashback/">veja como funciona</a></>}.</span></li>
+        </ol>
+        <p class="nota">Saque via Pix para a conta do seu CPF, sem aplicativo para instalar. Proibido para menores de 18 anos.</p>
+      </div>
+    </section>
+
+    <div class="divisor" aria-hidden="true"><div></div></div>
+
+    <section id="produtos" class="secao">
+      <div class="coluna">
+        <span class="rotulo">Modalidades</span>
+        <h2 class="titulo-l sem-limite">{modalidades.titulo}</h2>
+        <p class="texto">{modalidades.intro}</p>
+      </div>
+      <div class="cartoes">
+        {modalidades.itens.map((m, i) => (
+          <article class="cartao">
+            <span class="num">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{m.titulo}</h3>
+            <p>{m.texto}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section id="quem-somos" class="bloco-claro">
+      <img src="/assets/logo-capita10.png" alt="" aria-hidden="true" width="280" height="80" loading="lazy" decoding="async" class="marca-dagua">
+      <div class="secao grade-2">
+        <div class="coluna">
+          <span class="rotulo-claro"><span></span>Nossa história</span>
+          <h2 class="titulo-l limite-16">Por trás da <span class="verde-escuro">Capita 10 Bet</span></h2>
+          <p class="texto-claro">A Capita 10 Bet foi criada por apaixonados por esporte e jogos que queriam uma casa de apostas mais justa com o jogador.</p>
+          <figure class="figura-retrato">
+            <img src="/assets/quem-somos.webp" alt="Mascote da Capita 10 Bet com uniforme de piloto" width="1000" height="1250" loading="lazy" decoding="async">
+          </figure>
+        </div>
+        <div class="coluna">
+          <p class="texto-claro">Daí vem a ideia central da marca: devolver parte do valor jogado em forma de cashback. Na Capita 10 Bet, o jogador sente que cada aposta conta, ganhando ou não.</p>
+          <p class="texto-claro">A plataforma foi desenhada para o celular, com carregamento rápido, saldo sempre visível e histórico completo de apostas e pagamentos.</p>
+          <p class="texto-claro">Tudo isso com regras claras e ferramentas para você manter o jogo sob controle.</p>
+          <div class="pilares">
+            <div><h3>Dados seguros</h3><p>Login protegido e verificação de identidade para manter sua conta só sua.</p></div>
+            <div><h3>Pix nos dois sentidos</h3><p>Deposite e saque pelo Pix, direto na conta do seu CPF.</p></div>
+            <div><h3>Time de atendimento</h3><p>Gente de verdade respondendo pelo chat, em português.</p></div>
+            <div><h3>Controle do jogo</h3><p>Limites de depósito, lembretes de tempo e autoexclusão no seu perfil.</p></div>
+          </div>
+          {link('/quem-somos/') && <p><a class="link-escuro" href="/quem-somos/">Conheça a Capita 10 Bet →</a></p>}
+        </div>
+      </div>
+    </section>
+
+    <section id="ofertas" class="bloco-ofertas">
+      <div class="secao grade-2 alinhado">
+        <div class="coluna destaque-cashback">
+          <span class="rotulo">Destaque</span>
+          <span class="cashback-pre">Cashback de até</span>
+          <span class="cashback-num">50%</span>
+          <p class="texto">Uma parte do que você aposta retorna como saldo. É a Capita 10 Bet jogando do seu lado.</p>
+          <a class="btn btn-primary hv-1 botao-cta" href={ctas.ofertas.link}>{ctas.ofertas.texto}</a>
+        </div>
+        <div class="coluna promocoes">
+          <span class="rotulo rotulo-neutro">Promoções</span>
+          <div class="promo"><span class="promo-nome">Giros extras</span><span class="promo-valor">+4.000</span><span class="promo-texto">Mais de 4.000 giros extras liberados todos os dias.</span></div>
+          <div class="promo"><span class="promo-nome">Aviator</span><span class="promo-valor">25%</span><span class="promo-texto">25% de cashback nas rodadas do Aviator.</span></div>
+          <div class="promo"><span class="promo-nome">Slots</span><span class="promo-valor">25%</span><span class="promo-texto">25% de cashback em todos os slots.</span></div>
+          <p class="nota-pequena">Promoções sujeitas aos {link('/termos-de-uso/') ? <a href="/termos-de-uso/">termos de uso</a> : 'termos de uso'} do site. Proibido para menores de 18 anos.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="como-comecar" class="secao grade-2">
+      <div class="coluna">
+        <span class="rotulo">Primeiros passos</span>
+        <h2 class="titulo-l">Como abrir sua conta na Capita 10 Bet</h2>
+        <p class="texto">Você cria a conta na Capita 10 Bet pelo próprio navegador, sem download. O processo leva poucos minutos e libera depósito e apostas na sequência.</p>
+        <h3 class="subtitulo">Como funciona o Pix</h3>
+        <p class="texto">Na Capita 10 Bet, depósitos e saques usam Pix. O dinheiro entra na conta assim que o banco confirma, e os saques vão para a chave ligada ao seu CPF.{link('/pix/') && <> <a href="/pix/">Veja o passo a passo de depósito e saque</a>.</>}</p>
+        <a class="btn btn-primary hv-1 botao-cta" href={ctas.comoComecar.link}>{ctas.comoComecar.texto}</a>
+      </div>
+      <ol class="passos">
+        <li><span class="num">01</span><h3>Entre no site da Capita 10 Bet</h3><span></span><p>Use o botão Começar agora para ir direto ao cadastro.</p></li>
+        <li><span class="num">02</span><h3>Complete o cadastro</h3><span></span><p>Nome, CPF, e-mail e senha. Somente maiores de 18 anos.</p></li>
+        <li><span class="num">03</span><h3>Deposite pelo Pix</h3><span></span><p>Defina o valor, copie o código e pague no app do banco.</p></li>
+        <li><span class="num">04</span><h3>Comece a jogar</h3><span></span><p>Esportes, e-sports, cassino online ou ao vivo, com cashback de até 50%.</p></li>
+      </ol>
+    </section>
+
+    <div class="divisor" aria-hidden="true"><div></div></div>
+
+    <section id="seguranca" class="secao">
+      <div class="coluna">
+        <span class="rotulo">Confiança</span>
+        <h2 class="titulo-l">A Capita 10 Bet é confiável?</h2>
+        {temValor(e.razaoSocial) && temValor(e.portaria) ? (
+          <p class="texto">A Capita 10 Bet é operada por {e.razaoSocial}{temValor(e.cnpj) && `, CNPJ ${e.cnpj}`}, autorizada pela Secretaria de Prêmios e Apostas do Ministério da Fazenda (Portaria SPA/MF nº {e.portaria}). Toda conta é verificada por CPF, e depósitos e saques só circulam por Pix em contas do próprio titular.</p>
+        ) : (
+          <p class="texto">Toda conta na Capita 10 Bet é verificada por CPF, e depósitos e saques só circulam por Pix em contas do próprio titular. Você acompanha saldo e histórico completo de apostas e pagamentos dentro da plataforma.</p>
+        )}
+        <ul class="lista-confianca">
+          {temValor(e.portaria) && <li><strong>Licença:</strong> confira na <a href="https://www.gov.br/pt-br/servicos/consultar-as-empresas-autorizadas-a-operar-apostas-de-quota-fixa" target="_blank" rel="noopener">lista oficial de empresas autorizadas</a>.</li>}
+          <li><strong>Conta só sua:</strong> login protegido e verificação de identidade.</li>
+          <li><strong>Atendimento em português:</strong> {site.atendimento.outrosCanais}{temValor(site.atendimento.email) && <> e pelo e-mail <a href={`mailto:${site.atendimento.email}`}>{site.atendimento.email}</a></>}.</li>
+          <li><strong>Controle do jogo:</strong> limites de depósito, pausas e autoexclusão{link('/jogo-responsavel/') && <> — veja <a href="/jogo-responsavel/">Jogo responsável</a></>}.</li>
+        </ul>
+        <p class="nota-pequena">Informações revisadas em <time datetime={dataISO(seo.dataAtualizacao)}>{dataBR(seo.dataAtualizacao)}</time>.</p>
+      </div>
+    </section>
+
+    <div class="divisor" aria-hidden="true"><div></div></div>
+
+    <section id="jogo-responsavel" class="secao grade-2 alinhado">
+      <div class="coluna">
+        <span class="rotulo">Responsabilidade</span>
+        <h2 class="titulo-l">Jogo responsável na Capita 10 Bet</h2>
+        <p class="texto">Aposte apenas o que cabe no seu orçamento de lazer. A Capita 10 Bet permite configurar limites de depósito, alertas de tempo de jogo, pausas e autoexclusão. Se o jogo deixar de ser diversão, pare e busque apoio.</p>
+        <p class="texto">Proibido para menores de 18 anos.</p>
+      </div>
+      <figure class="figura-paisagem">
+        <img src="/assets/jogo-responsavel.webp" alt="Mascote da Capita 10 Bet representando o jogo responsável" width="1200" height="900" loading="lazy" decoding="async">
+      </figure>
+    </section>
+
+    <div class="divisor" aria-hidden="true"><div></div></div>
+
+    <Faq itens={faq} titulo="Perguntas sobre a Capita 10 Bet" />
+  </main>
+</Base>

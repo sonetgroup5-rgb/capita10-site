@@ -1,0 +1,89 @@
+---
+import '@fontsource/inter/latin-400.css';
+import '@fontsource/inter/latin-500.css';
+import '@fontsource/inter/latin-600.css';
+import '@fontsource/inter/latin-700.css';
+import '../styles/global.css';
+import site from '../data/site.json';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE_URL, WEBSITE_ID, ORG_ID, abs, dataISO, organizationSchema } from '../lib/site';
+
+interface Props {
+  titulo: string;
+  descricao: string;
+  caminho: string;              // ex.: "/" ou "/quem-somos/"
+  tipo?: 'WebPage' | 'AboutPage';
+  dataPublicacao: Date | string;
+  dataAtualizacao: Date | string;
+  breadcrumb?: { nome: string; caminho: string }[];
+  faq?: { pergunta: string; resposta: string }[];
+  imagem?: string;
+}
+const { titulo, descricao, caminho, tipo = 'WebPage', dataPublicacao, dataAtualizacao, breadcrumb, faq = [], imagem = '/assets/og-image.jpg' } = Astro.props;
+const url = abs(caminho);
+const pageId = `${url}#webpage`;
+
+const graph: Record<string, unknown>[] = [
+  organizationSchema(),
+  {
+    '@type': 'WebSite', '@id': WEBSITE_ID, url: `${SITE_URL}/`, name: site.nome,
+    alternateName: site.nomesAlternativos, inLanguage: 'pt-BR', publisher: { '@id': ORG_ID },
+  },
+  {
+    '@type': tipo, '@id': pageId, url, name: titulo, description: descricao, inLanguage: 'pt-BR',
+    isPartOf: { '@id': WEBSITE_ID }, about: { '@id': ORG_ID }, publisher: { '@id': ORG_ID },
+    ...(tipo === 'AboutPage' ? { mainEntity: { '@id': ORG_ID } } : {}),
+    primaryImageOfPage: { '@type': 'ImageObject', url: abs(imagem) },
+    datePublished: dataISO(dataPublicacao), dateModified: dataISO(dataAtualizacao),
+    ...(breadcrumb ? { breadcrumb: { '@id': `${url}#breadcrumb` } } : {}),
+  },
+];
+if (breadcrumb) {
+  graph.push({
+    '@type': 'BreadcrumbList', '@id': `${url}#breadcrumb`,
+    itemListElement: breadcrumb.map((b, i) => ({ '@type': 'ListItem', position: i + 1, name: b.nome, item: abs(b.caminho) })),
+  });
+}
+if (faq.length) {
+  graph.push({
+    '@type': 'FAQPage', '@id': `${url}#faq`, isPartOf: { '@id': pageId }, inLanguage: 'pt-BR',
+    mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.pergunta, acceptedAnswer: { '@type': 'Answer', text: f.resposta } })),
+  });
+}
+const schema = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
+---
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{titulo}</title>
+  <meta name="description" content={descricao}>
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href={url}>
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content={site.nome}>
+  <meta property="og:title" content={titulo}>
+  <meta property="og:description" content={descricao}>
+  <meta property="og:url" content={url}>
+  <meta property="og:image" content={abs(imagem)}>
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" as="image" href="/assets/logo-capita10.png">
+  <script type="application/ld+json" set:html={schema} />
+</head>
+<body>
+  <div class="pagina-fundo">
+    <Header />
+    <slot />
+    <Footer />
+  </div>
+</body>
+</html>

@@ -1,0 +1,85 @@
+{
+  "seo": {
+    "titulo": "Capita 10 Bet: Apostas Online com Cashback de até 50%",
+    "descricao": "Capita 10 Bet: apostas esportivas, e-sports, cassino online e ao vivo. Cashback de até 50%, giros extras todo dia e Pix na hora. 18+",
+    "dataPublicacao": "2026-11-18",
+    "dataAtualizacao": "2026-12-07"
+  },
+  "hero": {
+    "titulo": "Capita 10 Bet",
+    "subtitulo": "Esportes, e-sports e cassino com cashback de até 50%."
+  },
+  "marca": {
+    "titulo": "Na Capita 10 Bet, cada rodada vale mais.",
+    "paragrafos": [
+      "A Capita 10 Bet é uma casa de apostas online que devolve parte do que você joga. Aposte em esportes ou jogue no cassino e receba cashback de até 50%, com saldo movimentado por Pix.",
+      "Clássicos do futebol, torneios de e-sports, slots e mesas com dealer ao vivo dividem a mesma carteira. Você troca de jogo em um toque, com o saldo sempre à vista e uma interface feita para a tela do celular."
+    ]
+  },
+  "modalidades": {
+    "titulo": "O que você encontra na Capita 10 Bet",
+    "intro": "A Capita 10 Bet reúne quatro modalidades em um só cadastro. Do palpite no clássico de domingo à mesa de roleta ao vivo, tudo fica a um toque de distância.",
+    "itens": [
+      {
+        "titulo": "Apostas esportivas",
+        "texto": "Futebol nacional e internacional, MMA, tênis, basquete e Fórmula 1. Escolha entre resultado, gols, escanteios e dezenas de outros mercados na Capita 10 Bet."
+      },
+      {
+        "titulo": "E-sports",
+        "texto": "Mapas, rounds e vencedores de séries em CS2, LoL, Dota 2 e Valorant, com transmissões para acompanhar enquanto aposta."
+      },
+      {
+        "titulo": "Cassino online",
+        "texto": "Slots temáticos, jackpots, crash games e raspadinhas. No cassino da Capita 10 Bet, slots e Aviator têm cashback de 25%."
+      },
+      {
+        "titulo": "Cassino ao vivo",
+        "texto": "Roletas, bacará e game shows apresentados por crupiês em estúdio, com chat ao vivo e mesas para diferentes valores."
+      }
+    ]
+  },
+  "ctas": {
+    "hero": {
+      "texto": "Começar agora",
+      "link": "https://capita10.net/"
+    },
+    "ofertas": {
+      "texto": "Começar agora",
+      "link": "https://capita10.net/"
+    },
+    "comoComecar": {
+      "texto": "Começar agora",
+      "link": "https://capita10.net/"
+    }
+  },
+  "faq": [
+    {
+      "pergunta": "O que é a Capita 10 Bet?",
+      "resposta": "A Capita 10 Bet é uma plataforma de apostas online para maiores de 18 anos no Brasil. Ela reúne apostas esportivas, e-sports, cassino online e cassino ao vivo em uma única conta, com cashback de até 50%, giros extras diários e depósitos e saques via Pix vinculados ao seu CPF."
+    },
+    {
+      "pergunta": "Como funciona o cashback da Capita 10 Bet?",
+      "resposta": "O cashback devolve ao seu saldo uma parte do valor apostado, conforme a modalidade e as regras da promoção vigente. O percentual chega a 50% em campanhas específicas, e Aviator e slots têm cashback de 25%. Prazos, valores mínimos e condições de uso estão nos Termos de Uso."
+    },
+    {
+      "pergunta": "O que são os giros extras?",
+      "resposta": "Giros extras são rodadas em slots selecionados liberadas diariamente para os jogadores cadastrados. Todos os dias a Capita 10 Bet disponibiliza mais de 4.000 giros extras. Quais jogos participam, como resgatar e o prazo para usar cada giro estão nas regras da promoção."
+    },
+    {
+      "pergunta": "Quais jogos tem na Capita 10 Bet?",
+      "resposta": "Você encontra apostas esportivas em futebol, MMA, tênis, basquete e Fórmula 1; e-sports como CS2, LoL, Dota 2 e Valorant; cassino online com slots, jackpots, raspadinhas e crash games como o Aviator; e cassino ao vivo com roleta, bacará e game shows com crupiês reais."
+    },
+    {
+      "pergunta": "Como depositar e sacar na Capita 10 Bet?",
+      "resposta": "Depósitos e saques são feitos por Pix, sempre em uma conta vinculada ao CPF do cadastro. Para depositar, defina o valor, copie o código Pix e pague no app do seu banco: a confirmação sai em segundos. Para sacar, solicite o valor na área de pagamentos da sua conta."
+    },
+    {
+      "pergunta": "A Capita 10 Bet funciona no celular?",
+      "resposta": "Sim. A Capita 10 Bet foi desenhada primeiro para o celular e abre direto no navegador do smartphone, sem instalar aplicativo. Cadastro, depósito via Pix, apostas, cassino ao vivo e saque podem ser feitos pelo celular, com a mesma conta usada no computador."
+    },
+    {
+      "pergunta": "Como definir limites ou pausar minha conta?",
+      "resposta": "No seu perfil você pode definir limites de depósito, ativar lembretes de tempo de jogo, fazer uma pausa temporária ou pedir a autoexclusão. Essas ferramentas existem para manter o jogo como diversão. Se sentir que perdeu o controle, pare e procure ajuda especializada."
+    }
+  ]
+}
