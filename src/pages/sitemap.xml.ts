@@ -1,11 +1,12 @@
 import type { APIRoute } from 'astro';
 import home from '../data/home.json';
-import { paginasPublicadas, abs, dataISO } from '../lib/site';
+import { paginasPublicadas, abs, dataISO, PAGINAS_ESTATICAS } from '../lib/site';
 
 export const GET: APIRoute = async () => {
   const pags = await paginasPublicadas();
   const urls = [
     { loc: abs('/'), lastmod: dataISO(home.seo.dataAtualizacao) },
+    ...PAGINAS_ESTATICAS.map((p) => ({ loc: abs(p.caminho), lastmod: p.atualizado })),
     ...pags.map((p) => ({ loc: abs(`/${p.data.slug}/`), lastmod: dataISO(p.data.dataAtualizacao) })),
   ];
   const xml = `<?xml version="1.0" encoding="UTF-8"?>

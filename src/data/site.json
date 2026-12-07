@@ -51,6 +51,10 @@
       "titulo": "Vantagens",
       "links": [
         {
+          "texto": "Palpites grátis no Telegram",
+          "link": "/palpites/"
+        },
+        {
           "texto": "Cashback de até 50%",
           "link": "/cashback/"
         },

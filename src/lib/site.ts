@@ -5,6 +5,9 @@ export const SITE_URL = site.url.replace(/\/$/, '');
 export const ORG_ID = `${SITE_URL}/#organization`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
 
+/** Páginas em HTML próprio dentro de public/ (fora do painel). */
+export const PAGINAS_ESTATICAS = [{ caminho: '/palpites/', atualizado: '2026-12-07' }];
+
 export const abs = (path: string) => `${SITE_URL}${path}`;
 export const temValor = (v: unknown) => typeof v === 'string' ? v.trim() !== '' : v != null;
 
@@ -16,7 +19,7 @@ export async function paginasPublicadas() {
 /** Caminhos internos que existem. Links para páginas que ainda não existem são escondidos. */
 export async function caminhosExistentes() {
   const pags = await paginasPublicadas();
-  return new Set(['/', ...pags.map((p) => `/${p.data.slug}/`)]);
+  return new Set(['/', ...PAGINAS_ESTATICAS.map((p) => p.caminho), ...pags.map((p) => `/${p.data.slug}/`)]);
 }
 
 export async function filtrarLinks<T extends { link: string }>(links: T[]) {

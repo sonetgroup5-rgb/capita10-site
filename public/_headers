@@ -9,3 +9,5 @@ https://capita10-site.pages.dev/*
   X-Robots-Tag: noindex
 https://:version.capita10-site.pages.dev/*
   X-Robots-Tag: noindex
+/palpites/img/*
+  Cache-Control: public, max-age=31536000, immutable
