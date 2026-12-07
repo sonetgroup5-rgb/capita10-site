@@ -1,0 +1,3 @@
+# Redirecionamentos (Cloudflare Pages). Formato: origem destino código
+/cadastro   https://capita10.net/ 301
+/cadastro/  https://capita10.net/ 301
